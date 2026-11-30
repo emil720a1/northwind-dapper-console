@@ -39,6 +39,7 @@ try
     Console.WriteLine("3. Видалити клієнта");
     Console.WriteLine("4. Показати замовлення та клієнтів");
     Console.WriteLine("5. Знайти клієнтів за країною");
+    Console.WriteLine("6. Показати кількість клієнтів за країнами");
 
     Console.Write("Обери дію: ");
     string? choice = Console.ReadLine();
@@ -130,6 +131,12 @@ try
 
             repository.ShowCustomersByCountry(country);
         }
+    }
+    else if (choice == "6")
+    {
+        var repository = new CustomerRepository(connectionString.ConnectionString);
+
+        repository.ShowCustomerCountByCountry();
     }
     else
     {

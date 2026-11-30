@@ -117,4 +117,30 @@ public class CustomerRepository
             Console.WriteLine("Клієнтів у цій країні не знайдено.");
         }
     }
+
+    public void ShowCustomerCountByCountry()
+    {
+        using var connection = new MySqlConnection(_connectionString);
+        connection.Open();
+
+        string sql = """
+                     SELECT Country, COUNT(*) AS CustomerCount
+                     FROM customers
+                     GROUP BY Country
+                     ORDER BY Country
+                     """;
+
+        using var command = new MySqlCommand(sql, connection);
+        using var reader = command.ExecuteReader();
+
+        while (reader.Read())
+        {
+            string country = reader.IsDBNull(reader.GetOrdinal("Country"))
+                ? "Країну не вказано"
+                : reader.GetString("Country");
+
+            Console.WriteLine(
+                $"{country} — клієнтів: {reader["CustomerCount"]}");
+        }
+    }
 }

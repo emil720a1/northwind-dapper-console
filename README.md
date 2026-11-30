@@ -32,6 +32,7 @@ The application first displays up to five customers, then offers a menu to:
 3. Delete a customer.
 4. Display up to ten orders with their customer company names using a join.
 5. Find customers by country.
+6. Count customers by country using an aggregate query.
 
 Customer creation and updates require a customer ID of at most five characters and a company name of at most 40 characters. Customer IDs must be unique. Changes affect the database, so use test records when practicing; a customer referenced by other records may not be deletable.
 
@@ -41,4 +42,6 @@ Customer creation and updates require a customer ID of at most five characters a
 - `CustomerRepository.cs` contains parameterized SQL commands and database access methods.
 - `DatabaseLab31.csproj` defines the .NET target and package dependency.
 
-The application uses direct database access rather than an ORM. An aggregate query is not yet implemented.
+The application uses direct database access rather than an ORM. The aggregate query groups customers by country and displays a separate label when the country is missing.
+
+Repository: https://github.com/emil720a1/DatabaseLab3.1

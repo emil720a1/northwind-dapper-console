@@ -17,3 +17,4 @@
 /Users/mcaleg2006/RiderProjects/DatabaseLab31/bin/Debug/net10.0/MySqlConnector.dll
 /Users/mcaleg2006/RiderProjects/DatabaseLab31/obj/Debug/net10.0/DatabaseLab31.csproj.AssemblyReference.cache
 /Users/mcaleg2006/RiderProjects/DatabaseLab31/obj/Debug/net10.0/Database.4A12EA71.Up2Date
+/Users/mcaleg2006/RiderProjects/DatabaseLab31/obj/Debug/net10.0/DatabaseLab31.sourcelink.json
