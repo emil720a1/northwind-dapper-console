@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "GTLmu9EMO70=",
+  "dgSpecHash": "rXa757Wn7RU=",
   "success": true,
-  "projectFilePath": "/Users/mcaleg2006/RiderProjects/DatabaseLab31/DatabaseLab31.csproj",
+  "projectFilePath": "/Users/mcaleg2006/RiderProjects/DatabaseLab32/DatabaseLab31.csproj",
   "expectedPackageFiles": [
+    "/Users/mcaleg2006/.nuget/packages/dapper/2.1.100/dapper.2.1.100.nupkg.sha512",
     "/Users/mcaleg2006/.nuget/packages/microsoft.extensions.dependencyinjection.abstractions/10.0.15/microsoft.extensions.dependencyinjection.abstractions.10.0.15.nupkg.sha512",
     "/Users/mcaleg2006/.nuget/packages/microsoft.extensions.logging.abstractions/10.0.15/microsoft.extensions.logging.abstractions.10.0.15.nupkg.sha512",
     "/Users/mcaleg2006/.nuget/packages/mysqlconnector/3.0.0/mysqlconnector.3.0.0.nupkg.sha512"

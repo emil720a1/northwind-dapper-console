@@ -8,10 +8,19 @@
     ".NETCoreApp,Version=v10.0": {
       "DatabaseLab31/1.0.0": {
         "dependencies": {
+          "Dapper": "2.1.100",
           "MySqlConnector": "3.0.0"
         },
         "runtime": {
           "DatabaseLab31.dll": {}
+        }
+      },
+      "Dapper/2.1.100": {
+        "runtime": {
+          "lib/net10.0/Dapper.dll": {
+            "assemblyVersion": "2.0.0.0",
+            "fileVersion": "2.1.100.6272"
+          }
         }
       },
       "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.15": {
@@ -52,6 +61,13 @@
       "type": "project",
       "serviceable": false,
       "sha512": ""
+    },
+    "Dapper/2.1.100": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-zKwgGfxkDIVLGU2WIsl57DwTgj17+fa5v0u2eiVMxU92GXN2fRIn2M8QMGtyGFrPSbVOYKgGFxAxEFL6CB9tTw==",
+      "path": "dapper/2.1.100",
+      "hashPath": "dapper.2.1.100.nupkg.sha512"
     },
     "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.15": {
       "type": "package",

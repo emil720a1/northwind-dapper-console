@@ -1,73 +1,112 @@
-using MySqlConnector;
+using DatabaseLab31.Models;
+using Dapper;
 
 namespace DatabaseLab31;
 
-public class CustomerRepository
+public class CustomerRepository : BaseRepository, ICustomerRepository
 {
-    private readonly string _connectionString;
-
     public CustomerRepository(string connectionString)
+        : base(connectionString)
     {
-        _connectionString = connectionString;
     }
 
-    public int Create(string customerId, string companyName)
+    public async Task<int> CreateAsync(string customerId, string companyName)
     {
-        using var connection = new MySqlConnection(_connectionString);
-        connection.Open();
+        await using var connection = await CreateOpenConnectionAsync();
 
         string sql = """
                      INSERT INTO customers (CustomerID, CompanyName)
-                     VALUES (@id, @name)
+                     VALUES (@customerId, @companyName)
                      """;
 
-        using var command = new MySqlCommand(sql, connection);
-
-        command.Parameters.AddWithValue("@id", customerId);
-        command.Parameters.AddWithValue("@name", companyName);
-
-        return command.ExecuteNonQuery();
+        return await connection.ExecuteAsync(sql, new
+        {
+            customerId,
+            companyName
+        });
     }
 
-    public int Update(string customerId, string companyName)
+    public async Task<Customer?> GetByIdAsync(string customerId)
     {
-        using var connection = new MySqlConnection(_connectionString);
-        connection.Open();
+        await using var connection = await
+            CreateOpenConnectionAsync();
+
+        string sql = """
+                     SELECT CustomerId, CompanyName, Country
+                     FROM customers
+                     WHERE CustomerId = @customerId
+                     """;
+
+        return await connection.QueryFirstOrDefaultAsync<Customer>(
+            sql,
+            new { customerId });
+    }
+
+    public async Task<IEnumerable<Customer>> GetAllAsync()
+    {
+        await using var connection = await CreateOpenConnectionAsync();
+
+        string sql = """
+                     SELECT CustomerId, CompanyName, Country
+                     FROM customers
+                     ORDER BY CompanyName
+                     """;
+
+        return await connection.QueryAsync<Customer>(sql);
+    }
+
+    public async Task<int> UpdateAsync(string customerId, string companyName)
+    {
+        await using var connection = await CreateOpenConnectionAsync();
 
         string sql = """
                      UPDATE customers
-                     SET CompanyName = @name
-                     WHERE CustomerId = @id
+                     SET CompanyName = @companyName
+                     WHERE CustomerId = @customerId
                      """;
 
-        using var command = new MySqlCommand(sql, connection);
-
-        command.Parameters.AddWithValue("@name", companyName);
-        command.Parameters.AddWithValue("@id", customerId);
-
-        return command.ExecuteNonQuery();
+        return await connection.ExecuteAsync(sql, new
+        {
+            customerId,
+            companyName
+        });
     }
 
-    public int Delete(string customerId)
+    public async Task<int> DeleteAsync(string customerId)
     {
-        using var connection = new MySqlConnection(_connectionString);
-        connection.Open();
+        await using var connection = await CreateOpenConnectionAsync();
 
         string sql = """
-                      DELETE FROM customers
-                      WHERE CustomerId = @id
+                     DELETE FROM customers
+                     WHERE CustomerId = @customerID
                      """;
-        using var command = new MySqlCommand(sql, connection);
 
-        command.Parameters.AddWithValue("@id", customerId);
-
-        return command.ExecuteNonQuery();
+        return await connection.ExecuteAsync(sql, new
+        {
+            customerId
+        });
     }
 
-    public void ShowOrderWithCustomers()
+    public async Task<IEnumerable<Customer>> GetByCountryAsync(string country)
     {
-        using var connection = new MySqlConnection(_connectionString);
-        connection.Open();
+        await using var connection = await CreateOpenConnectionAsync();
+
+        string sql = """
+                     SELECT CustomerId, CompanyName, Country
+                     FROM customers
+                     WHERE Country = @country
+                     ORDER BY CompanyName
+                     """;
+
+        return await connection.QueryAsync<Customer>(sql, new
+        {
+            country
+        });
+    }
+
+    public async Task<IEnumerable<OrderWithCustomer>> GetOrdersWithCustomersAsync()
+    {
+        await using var connection = await CreateOpenConnectionAsync();
 
         string sql = """
                      SELECT orders.OrderID, customers.CompanyName
@@ -77,70 +116,20 @@ public class CustomerRepository
                      LIMIT 10
                      """;
 
-        using var command = new MySqlCommand(sql, connection);
-        using var reader = command.ExecuteReader();
-
-        while (reader.Read())
-        {
-            Console.WriteLine(
-                $"Замовлення: {reader["OrderID"]} | Компанія: {reader["CompanyName"]}");
-        }
+        return await connection.QueryAsync<OrderWithCustomer>(sql);
     }
 
-    public void ShowCustomersByCountry(string country)
+    public async Task<IEnumerable<CustomerCountByCountry>> GetCustomerCountByCountryAsync()
     {
-        using var connection = new MySqlConnection(_connectionString);
-        connection.Open();
-
-        string sql = """
-                     SELECT CustomerID, CompanyName, Country
-                     FROM customers
-                     WHERE Country = @country
-                     ORDER BY CompanyName
-                     """;
-
-        using var command = new MySqlCommand(sql, connection);
-        command.Parameters.AddWithValue("@country", country);
-
-        using var reader = command.ExecuteReader();
-
-        bool found = false;
-        while (reader.Read())
-        {
-            found = true;
-            Console.WriteLine(
-                $"{reader["CustomerID"]} | {reader["CompanyName"]} | {reader["Country"]}");
-        }
-
-        if (!found)
-        {
-            Console.WriteLine("Клієнтів у цій країні не знайдено.");
-        }
-    }
-
-    public void ShowCustomerCountByCountry()
-    {
-        using var connection = new MySqlConnection(_connectionString);
-        connection.Open();
+        await using var connection = await CreateOpenConnectionAsync();
 
         string sql = """
                      SELECT Country, COUNT(*) AS CustomerCount
                      FROM customers
                      GROUP BY Country
-                     ORDER BY Country
+                     ORDER BY CustomerCount DESC
                      """;
 
-        using var command = new MySqlCommand(sql, connection);
-        using var reader = command.ExecuteReader();
-
-        while (reader.Read())
-        {
-            string country = reader.IsDBNull(reader.GetOrdinal("Country"))
-                ? "Країну не вказано"
-                : reader.GetString("Country");
-
-            Console.WriteLine(
-                $"{country} — клієнтів: {reader["CustomerCount"]}");
-        }
+        return await connection.QueryAsync<CustomerCountByCountry>(sql);
     }
 }
